@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expériences professionnelles | Juste Agossouvo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Retour à l’accueil"><img src="home.svg" alt="" aria-hidden="true"><span>Accueil</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Ouvrir le menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="main-navigation">
+    <li><a href="formation.html">Formation</a></li>
+    <li><a href="experiences.html" aria-current="page">Expériences</a></li>
+    <li><a href="projets-1.html">Projets</a></li>
+    <li><a href="a-propos.html">À propos</a></li>
+    <li><a class="btn primary nav-download" href="CV_Juste_Agossouvo.pdf" download>Télécharger mon CV</a></li>
+  </ul>
+</div></nav>
+
+<main class="subpage"><div class="wrap">
+  <p class="page-eyebrow">Parcours</p>
+  <h1 class="page-title">Expériences professionnelles</h1>
+  <p class="page-intro">De la collecte sur le terrain à la modélisation statistique, 
+    j’ai travaillé sur la qualité des données, leur analyse et la production de résultats utiles.</p>
+  <article class="experience-entry">
+    <div class="experience-heading">
+      <div>
+        <h2>Stagiaire en statistique et modélisation</h2>
+        <p class="organization">Laboratoire de Mathématiques et de leurs Applications de Pau (LMAP)</p>
+      </div>
+      <p class="experience-date">Mars à septembre 2026</p>
+    </div>
+    <!-- <p class="experience-supervisor">Encadrement : professeur Benoît Liquet</p> -->
+<ul>
+  <li><strong>Conception et développement sous R d'une méthode de sélection multi-level</strong> (SNP, gènes, voies biologiques) fondée sur un modèle multinomial estimé par ADMM, pour détecter la pléiotropie en grande dimension.</li>
+  <li><strong>Choix de la stability selection</strong> après comparaison avec la cross-validation et le BIC pour contrôler les faux positifs en grande dimension.</li>
+  <li><strong>Conception d'un protocole de simulation à vérité connue</strong> (5&nbsp;000 SNP, 50 gènes dont 12 pléiotropes, 3 scénarios de parcimonie et de pléiotropie), avec 50 réplicats et 100 rééchantillonnages parallélisés sur un cluster SLURM.</li>
+  <li><strong>Supériorité face à la méthode de référence sur données multinomiales sans parcimonie</strong> avec un TPR médian de 90 à 100&nbsp;% contre 57 à 87&nbsp;% (budget de fausses découvertes attendues de 15 à 25&nbsp;% des 15&nbsp;000 coefficients).</li>
+  <li><strong>Supériorité face à la méthode de référence sur données multinomiales avec parcimonie</strong> avec un TPR médian de 80 à 88&nbsp;% contre 38 à 60&nbsp;% au niveau SNP et de 93 à 100&nbsp;% contre 73 à 93&nbsp;% au niveau gène, avec un FDP médian de 0&nbsp;% au niveau gène.</li>
+  <li><strong>Application de la méthode à des données génomiques réelles</strong></li>
+</ul>
+  </article>
+  <article class="experience-entry">
+    <div class="experience-heading">
+      <div>
+        <h2>Stagiaire Data Analyst</h2>
+        <p class="organization">Direction de la Statistique Agricole - Cotonou, Bénin</p>
+      </div>
+      <p class="experience-date">Août à octobre 2024</p>
+    </div>
+    <ul>
+      <li>Nettoyage, structuration et analyse sous R et Excel des données d’enquête collectées 
+        auprès de 2 000 exploitations agricoles.</li>
+      <li>Analyse de séries historiques de rendements et de prix agricoles pour contribuer 
+        à la rédaction de l’Annuaire statistique 2024.</li>
+      <li>Conception et paramétrage de questionnaires 
+        d’enquête avec Survey Solutions.</li>
+    </ul>
+  </article>
+  <article class="experience-entry">
+    <div class="experience-heading">
+      <div>
+        <h2>Agent de collecte et d’enregistrement de données</h2>
+        <p class="organization">Agence Nationale d’Identification des Personnes (ANIP) - Cotonou, Bénin</p>
+      </div>
+      <p class="experience-date">Novembre 2022</p>
+    </div>
+    <p class="experience-detail">Recensement Administratif à Vocation d’Identification de la Population (RAVIP)</p>
+    <ul>
+      <li>Collecte et enregistrement des données d’identification d’élèves du département du Littoral pour leur enrôlement au RAVIP.</li>
+    </ul>
+  </article>
+  <article class="experience-entry">
+    <div class="experience-heading">
+      <div>
+        <h2>Superviseur de collecte et enquêteur</h2>
+        <p class="organization">Institut National de la Statistique et
+          de la Démographie (INStaD) - Cotonou, Bénin</p>
+      </div>
+      <p class="experience-date">Novembre 2021 à juillet 2022</p>
+    </div>
+    <p class="experience-detail">Deux missions, de novembre 2021 à janvier 2022 et d’avril à juillet 2022</p>
+    <ul>
+      <li>Collecte et enregistrement d’informations dans le respect des consignes établies.</li>
+      <li>Contrôle de la qualité des données recueillies et vérification des questionnaires.</li>
+      <li>Supervision d’une équipe d’enquêteurs et suivi du bon déroulement des opérations.</li>
+    </ul>
+  </article>
+</div></main>
+
+<footer id="contact"><div class="wrap footer-grid">
+  <div class="footer-bottom"><span>Toulouse, France</span><a class="btn primary" href="CV_Juste_Agossouvo.pdf" download>Télécharger mon CV</a><small>© 2026 Juste Agossouvo</small></div>
+</div></footer>
+</body>
+</html>

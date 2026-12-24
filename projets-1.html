@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body class="projects-page is-loading-projects">
+
+<nav><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Retour à l’accueil"><img src="home.svg" alt="" aria-hidden="true"><span>Accueil</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Ouvrir le menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="main-navigation">
+    <li><a href="formation.html">Formation</a></li>
+    <li><a href="experiences.html">Expériences</a></li>
+    <li><a href="projets-1.html" aria-current="page">Projets</a></li>
+    <li><a href="a-propos.html">À propos</a></li>
+    <li><a class="btn primary nav-download" href="CV_Juste_Agossouvo.pdf" download>Télécharger mon CV</a></li>
+  </ul>
+</div></nav>
+
+<section id="projets" style="padding-top:20px"><div class="wrap">
+  <h2 class="sec">Projets</h2>
+  <p class="sec-sub">Découvrez une sélection de travaux illustrant mes approches méthodologiques, mes analyses et les résultats obtenus.</p>
+
+  <div class="project-filters" role="group" aria-label="Filtrer les projets par domaine">
+    <button class="project-filter is-active" type="button" data-filter="all" aria-pressed="true">Tous <span>8</span></button>
+    <button class="project-filter" type="button" data-filter="biostatistique" aria-pressed="false">Biostatistique <span>2</span></button>
+    <button class="project-filter" type="button" data-filter="epidemiologie" aria-pressed="false">Épidémiologie <span>1</span></button>
+    <button class="project-filter" type="button" data-filter="prediction" aria-pressed="false">Machine learning et prédiction <span>3</span></button>
+    <button class="project-filter" type="button" data-filter="deep-learning" aria-pressed="false">Deep learning et images <span>1</span></button>
+    <button class="project-filter" type="button" data-filter="multivariee" aria-pressed="false">Statistique exploratoire et multivariée <span>1</span></button>
+    <button class="project-filter" type="button" data-filter="modelisation" aria-pressed="false">Modélisation statistique <span>1</span></button>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="#pleiotropie" data-category="biostatistique" style="border-color:var(--navy)">
+      <span class="kicker">Stage de recherche (Biostatistique)</span>
+      <h3>Identifier des biomarqueurs associés à plusieurs pathologies (pleiotropie)</h3>
+      <p>Développement d'une méthode de sélection multi-level de variables fondée sur le modèle multinomial.</p>
+      <div class="tags"><span class="tag">Haute dimension</span><span class="tag">ADMM</span><span class="tag">Génomique</span></div>
+    </a>
+    <a class="card" href="#databattle" data-category="prediction">
+      <span class="kicker">Challenge Python/R </span>
+      <h3>Data Battle IA Pau 2026 : prédire la fin d'une alerte orage</h3>
+      <p>Données d'éclairs Météorage sur 6 aéroports : un modèle de survie puis un classifieur XGBoost pour lever l'alerte plus tôt sans augmenter le risque.</p>
+      <div class="tags"><span class="tag">Survie (AFT)</span><span class="tag">XGBoost</span><span class="tag">SHAP</span></div>
+    </a>
+    <a class="card" href="#survie" data-category="biostatistique">
+      <span class="kicker">Biostatistique</span>
+      <h3>Analyse de survie sur les données veteran</h3>
+      <p>Kaplan-Meier, modèle de Cox et diagnostic des risques proportionnels sur un essai randomisé, avec un effet du pronostic qui change au cours du suivi.</p>
+      <div class="tags"><span class="tag">Survie</span><span class="tag">Cox</span><span class="tag">Essai clinique</span></div>
+    </a>
+    <a class="card" href="#survie-bayesienne" data-category="biostatistique">
+      <span class="kicker">Biostatistique | Statistique bayésienne | R</span>
+      <h3>Survie bayésienne sur le cancer du poumon</h3>
+      <p>Modèle de Cox à effet aléatoire puis modèle de survie bayésien de Weibull sur des patients atteints d'un cancer du poumon avancé, avec comparaison des deux approches.</p>
+      <div class="tags"><span class="tag">Survie</span><span class="tag">Bayésien</span><span class="tag">Cox</span></div>
+    </a>
+    <a class="card" href="#comptage" data-category="modelisation">
+      <span class="kicker">Données de comptage | R</span>
+      <h3>Facteurs du recours aux soins : régression de Poisson et binomiale négative</h3>
+      <p>Nombre de visites annuelles chez le médecin sur le registre allemand de réforme de santé, 
+        année 1984. jeu de données<code>rwm1984</code> du package R COUNT </p>
+      <div class="tags"><span class="tag">GLM</span><span class="tag">Surdispersion</span><span class="tag">Binomiale négative</span></div>
+    </a>
+    <a class="card" href="#tidymodels" data-category="prediction">
+      <span class="kicker">Machine learning | R</span>
+      <h3>Pipelines de machine learning reproductibles avec tidymodels</h3>
+      <p>Guide méthodologique de l'écosystème tidymodels et comparaison de 16 pipelines (4 prétraitements × 4 modèles) pour la détection de spams.</p>
+      <div class="tags"><span class="tag">tidymodels</span><span class="tag">XGBoost</span><span class="tag">Validation croisée</span></div>
+    </a>
+    <a class="card" href="#routes" data-category="prediction">
+      <span class="kicker">Séries temporelles | R / Python</span>
+      <h3>Facteurs de la mortalité routière au Bénin</h3>
+      <p>17 ans de données mensuelles : sélection des variables suivant leur importance (Random Forest, XGBoost), quantification par un modèle GLARMA, prévision par SARIMA.</p>
+      <div class="tags"><span class="tag">GLARMA</span><span class="tag">XGBoost</span><span class="tag">SARIMA</span></div>
+    </a>
+    <a class="card" href="#nba" data-category="multivariee">
+      <span class="kicker">Analyse multivariée | R</span>
+      <h3>Profils de performance des joueurs NBA</h3>
+      <p>ACP et classification hiérarchique sur 572 joueurs de la saison 2023–2024 pour dégager des profils, puis comparer les équipes.</p>
+      <div class="tags"><span class="tag">ACP</span><span class="tag">CAH</span><span class="tag">FactoMineR</span></div>
+    </a>
+    <a class="card" href="#cgan" data-category="deep-learning">
+      <span class="kicker">Deep learning et images | Python</span>
+      <h3>Générer des images sur commande avec un GAN conditionnel</h3>
+      <p>Implémentation en PyTorch d'un cGAN sur Fashion-MNIST : on choisit la catégorie de vêtement, le modèle la génère.</p>
+      <div class="tags"><span class="tag">PyTorch</span><span class="tag">GAN</span><span class="tag">GPU</span></div>
+    </a>
+
+    <a class="card" href="#q-learning" data-category="reinforcement-learning">
+      <span class="kicker">Apprentissage par renforcement | Python</span>
+      <h3>Q-learning, de la grille au trading</h3>
+      <p>Le Q-learning expliqué, déroulé à la main sur une grille, puis appliqué à un environnement de trading sur l'action Apple.</p>
+      <div class="tags"><span class="tag">Q-learning</span><span class="tag">Trading</span></div>
+    </a>
+    <a class="card" href="#ebola" data-category="epidemiologie">
+      <span class="kicker">Épidémiologie mathématique</span>
+      <h3>Modélisation de la dynamique de transmission du virus Ebola</h3>
+      <p>Modèle compartimental à sept classes intégrant vaccination, quarantaine, mortalité liée à Ebola, calcul de R₀ et analyse de sensibilité.</p>
+      <div class="tags"><span class="tag">Équations différentielles</span><span class="tag">Matrice de la prochaine génération</span><span class="tag">Analyse de sensibilité</span><span class="tag">MATLAB</span><span class="tag">LaTeX</span></div>
+    </a>
+  </div>
+
+  <!-- ============ STAGE ============ -->
+  <article class="project" id="pleiotropie" data-category="biostatistique" style="margin-top:56px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Stage de recherche (Biostatistique)</span>
+    <h2>Identifier des biomarqueurs associés à plusieurs pathologies (pleiotropie)</h2>
+    <div class="meta">
+      <span>Stage de Master 2 MSID | Laboratoire LMAP, Anglet</span>
+      <span>2026</span>
+      <span>R | cluster de calcul SLURM</span>
+    </div>
+
+    <h3>Le problème</h3>
+    <p>Un même variant génétique peut avoir un effet sur plusieurs maladies : c'est la <strong>pléiotropie</strong>. 
+      Identifier ces variants appelés biomarqueurs aide à comprendre les mécanismes communs entre pathologies, 
+      et analyser plusieurs maladies conjointement augmente la puissance de détection. 
+      La difficulté : des milliers de SNP, regroupés en gènes, pour un nombre de patients 
+      souvent inférieur au nombre de variables. 
+      Il s’agit de régression pénalisée en grande dimension.</p>
+    <p>La méthode de référence du laboratoire, SGMT (Sutton et al., 2022), appliqueun modèle logistique 
+      par maladie ; après ajustement, les coefficients sont regroupés en matrice (SNP × maladies) 
+      et un opérateur proximal de type sparse group réalise la sélection gène puis SNP. 
+      Ma question de recherche : <strong>l'introduction d'un troisième niveau de pénalisation dans un 
+        modèle multinomial, 
+        permettant de traiter simultanément l'ensemble des maladies, 
+        améliore-t-elle la détection des variants génétiques pléiotropes ?</strong></p>
+
+    <h3>La méthode développée : MSG (Multinomial Sparse Group)</h3>
+    <p>Le modèle multinomial est adapté aux situations où chaque patient peut présenter une seule maladie parmi plusieurs. 
+      La matrice des coefficients (SNP × maladies) est estimée par maximum de vraisemblance pénalisé, 
+      avec une pénalisation de type sparse group sur les gènes et une pénalisation lasso sur les SNP. 
+      L'optimisation est réalisée par ADMM (Alternating Direction Method of Multipliers), et pour garantir une sélection stable des variables, la staility selection est utilisée.</p>
+    <figure class="matrix-figure">
+      <svg id="delta" viewBox="0 0 380 350" width="100%" role="img" aria-label="Matrice des coefficients avec trois niveaux de parcimonie"></svg>
+      <figcaption>Matrice des coefficients SNP × maladies : les couleurs distinguent les coefficients retenus, les niveaux annulés par la pénalisation et les gènes éliminés.</figcaption>
+    </figure>
+    <h3>Outils</h3>
+    <div class="tags">
+      <span class="tag">R</span><span class="tag">ADMM</span><span class="tag">Group lasso</span><span class="tag">Sélection par stabilité</span><span class="tag">SLURM</span>
+    </div>
+    <span class="btn is-disabled" aria-disabled="true">Voir plus</span>
+  </article>
+
+  <!-- ============ DATA BATTLE ============ -->
+  <article class="project" id="databattle" data-category="prediction" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Challenge de data science · Python</span>
+    <h2>Data Battle IA Pau 2026 : prédire la fin d'une alerte orage sur un aéroport</h2>
+    <div class="meta">
+      <span>Sujet proposé par Météorage</span>
+      <span>2026</span>
+      <span>Python | XGBoost | SHAP | AFT</span>
+    </div>
+
+    <h3>Le problème</h3>
+    <p>Quand un orage approche d'un aéroport, une alerte suspend les opérations au sol. Aujourd'hui, l'alerte est levée 30 minutes après le dernier éclair nuage-sol détecté à moins de 20 km. Cette règle est sûre mais coûteuse : chaque minute d'alerte inutile immobilise avions et personnel.</p>
+    <p>L'objectif du challenge : <strong>prédire plus tôt la fin de l'alerte</strong>, sans augmenter le risque, mesuré comme la part des éclairs tombés à moins de 3 km de l'aéroport après la levée.</p>
+
+    <h3>Données</h3>
+    <p>Dix ans d'éclairs enregistrés par Météorage (2016–2025) autour de six aéroports : Lyon-Bron, Bastia, Ajaccio, Nantes, Pise et Biarritz. Environ 507 000 éclairs, dont 56 600 rattachés à une alerte, chacun décrit par sa date, sa position, sa distance et sa direction par rapport à l'aéroport, son intensité et son type (nuage-sol ou intra-nuage).</p>
+
+    <h3>Démarche : un modèle en deux étages</h3>
+    <div class="grid-pre grid-pre-three">
+      <div class="step"><b>1. Variables dynamiques</b>Pour chaque éclair, uniquement à partir du passé de l'alerte : temps depuis l'éclair précédent, rang dans l'alerte, durée écoulée, vitesse d'éloignement de l'orage, moyennes mobiles, heure et direction encodées en sinus et cosinus.</div>
+      <div class="step"><b>2. Modèle de survie</b>XGBoost en modèle à temps de vie accéléré (AFT) : il prédit le temps restant avant le dernier éclair. Loi d'erreur, échelle et profondeur réglées sur un échantillon de validation.</div>
+      <div class="step"><b>3. Classifieur</b>Un second XGBoost estime la probabilité que l'éclair courant soit le dernier, en utilisant aussi la prédiction de survie. Cette probabilité sert de score de confiance pour lever l'alerte.</div>
+    </div>
+    <p style="font-size:.92rem;color:var(--muted)">Les échantillons d'apprentissage, de validation et de test sont découpés par alerte : tous les éclairs d'un même orage restent du même côté, pour ne pas évaluer le modèle sur un orage qu'il a déjà vu.</p>
+
+    <h3>Résultats</h3>
+    <div class="stats">
+      <div class="stat"><div class="v">0,75</div><div class="l">C-index du modèle de survie sur les alertes de test (version du challenge)</div></div>
+      <div class="stat"><div class="v">0,89</div><div class="l">AUC du classifieur « dernier éclair » (version du challenge)</div></div>
+      <div class="stat"><div class="v">6</div><div class="l">aéroports, 10 ans de données</div></div>
+      <div class="stat"><div class="v">2</div><div class="l">étages de modèles : survie puis classification</div></div>
+    </div>
+
+    <div class="two">
+      <figure>
+        <img src="images/databattle-seuil-confiance.jpg" alt="Heures gagnées et part d'éclairs manqués selon le seuil de confiance" style="width:100%;border:1px solid var(--line);border-radius:8px">
+        <figcaption>Le compromis gain-risque selon le seuil de confiance: plus le seuil est bas, plus on lève l'alerte tôt (heures gagnées par rapport à la règle des 30 minutes). Nombre d'éclairs manqués à moins de 3 km en pourcentage. </figcaption>
+      </figure>
+      <figure>
+        <img src="images/databattle-shap.jpg" alt="Importance des variables du classifieur selon SHAP" style="width:100%;border:1px solid var(--line);border-radius:8px">
+        <figcaption>Interprétation du classifieur par valeurs SHAP.</figcaption>
+      </figure>
+    </div>
+    <h3>Outils</h3>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">XGBoost (AFT, classification)</span><span class="tag">scikit-learn</span><span class="tag">lifelines</span><span class="tag">SHAP</span>
+    </div>
+
+    <a class="btn project-more" href="https://github.com/Tblue09/databattle-2026-meteorage" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+  <!-- ============ SURVIE ============ -->
+  <article class="project" id="survie" data-category="biostatistique" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Biostatistique · R</span>
+    <h2>Analyse de survie : cancer du poumon et effet dépendant du temps</h2>
+    <div class="meta">
+      <span>Essai clinique randomisé (jeu de données veteran)</span>
+      <span>R | survival | survminer</span>
+    </div>
+
+    <h3>Le problème</h3>
+    <p>137 patients atteints d'un cancer du poumon ont été répartis au hasard entre un traitement standard et un traitement expérimental, puis suivis jusqu'au décès. Trois questions : le nouveau traitement allonge-t-il la survie ? Quels facteurs influencent le risque de décès ? Et ces effets restent-ils constants au cours du suivi ?</p>
+    <p>Les données : temps de survie en jours (6,5 % de patients censurés à droite), traitement, type de cellule tumorale, score de Karnofsky (état général, de 10 à 100), âge, délai depuis le diagnostic et traitement antérieur.</p>
+
+    <h3>Démarche</h3>
+    <div class="grid-pre">
+      <div class="step"><b>1. Kaplan-Meier</b>Courbes de survie globale et par traitement, médianes de survie, test du log-rank.</div>
+      <div class="step"><b>2. Modèle de Cox</b>Effet de chaque facteur sur le risque instantané de décès, toutes choses égales par ailleurs.</div>
+      <div class="step"><b>3. Diagnostic</b>Test des risques proportionnels par les résidus de Schoenfeld : il est rejeté pour le score de Karnofsky et le type cellulaire.</div>
+      <div class="step"><b>4. Effet dépendant du temps</b>Découpage du suivi en trois périodes (0–90, 90–200, plus de 200 jours) et effet du score propre à chaque période, choisi par AIC.</div>
+    </div>
+
+
+    <h3>Résultats</h3>
+    <div class="stats">
+      <div class="stat"><div class="v">80 j</div><div class="l">survie médiane, tous patients confondus</div></div>
+      <div class="stat"><div class="v">p = 0,9</div><div class="l">log-rank : pas de différence entre les traitements</div></div>
+      <div class="stat"><div class="v">× 2,9</div><div class="l">risque de décès pour un adénocarcinome par rapport au type épidermoïde</div></div>
+      <div class="stat"><div class="v">−37 %</div><div class="l">de risque pour +10 points de Karnofsky, durant les 90 premiers jours</div></div>
+    </div>
+
+    <div class="two">
+      <figure>
+       <img src="images/kaplan_meier_traitement.png" alt="Courbes de survie par traitement "></img>
+        <figcaption>Survie de Kaplan-Meier par traitement.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Outils</h3>
+    <div class="tags">
+      <span class="tag">R</span><span class="tag">survival</span><span class="tag">survminer</span><span class="tag">Kaplan-Meier</span><span class="tag">Modèle de Cox</span><span class="tag">Résidus de Schoenfeld</span>
+    </div>
+
+    <a class="btn project-more" href="https://github.com/Tblue09/survie-cancer-poumon" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+  <!-- ===== survie bayésienne ===== -->
+<article class="project" id="survie-bayesienne" data-category="biostatistique" style="margin-top:40px">
+  <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Biostatistique | Survie Bayésienne | R</span>
+  <h2>Analyse de survie bayésienne sur le cancer du poumon</h2>
+  <div class="meta">
+    <span>Projet de groupe</span>
+    <span>R | coxme | rstanarm</span>
+  </div>
+ 
+  <h3>Le problème</h3>
+  <p>Les approches fréquentiste et bayésienne permettent toutes deux d'estimer les effets des covariables sur la survie, 
+    mais reposent sur des cadres d'inférence différents. 
+    L'approche bayésienne permet notamment d'intégrer des connaissances a priori et de caractériser 
+    l'incertitude à travers des distributions de probabilité a posteriori. Ce projet compare ces deux 
+    approches dans le cadre d'un même modèle de survie afin d'étudier leurs différences en matière d'estimation et d'incertitude.</p>
+
+<p>Les données proviennent de l'étude du North Central Cancer Treatment Group (jeu <code>lung</code> du package <code>survival</code>). 
+  Elles concernent 228 patients atteints d'un cancer du poumon avancé. La variable d'intérêt est le temps de survie, exprimé en jours, 
+  avec présence de censure à droite.</p>
+ 
+  <h3>Démarche</h3>
+  <div class="grid-pre">
+    <div class="step"><b>1. Statistiques descriptives</b>Densités selon le statut, effectifs, boxplots du temps de survie et matrice de corrélation, qui montre que le score ECOG résume bien les scores de Karnofsky.</div>
+    <div class="step"><b>2. Modèle de Cox à effet aléatoire</b>Effet de chaque facteur sur le risque de décès, avec un effet aléatoire sur le centre de suivi.</div>
+    <div class="step"><b>3. Validation</b>Risques proportionnels vérifiés par les résidus de Schoenfeld (test global p = 0,29) et normalité des effets aléatoires par un diagramme quantile-quantile.</div>
+    <div class="step"><b>4. Modèle bayésien</b>Risque de base de Weibull, effet aléatoire sur le centre et priors faiblement informatifs, estimés par MCMC.
+       Convergence des chaînes et vérification prédictive a posteriori.</div>
+  </div>
+ 
+  <h3>Résultats</h3>
+  <div class="stats">
+    <div class="stat"><div class="v">169</div><div class="l">patients retenus sur 228, dont 122 décès</div></div>
+    <div class="stat"><div class="v">× 0,57</div><div class="l">risque de décès des femmes par rapport aux hommes (Cox)</div></div>
+    <div class="stat"><div class="v">× 1,77</div><div class="l">risque de décès pour un point de score ECOG en plus (Cox)</div></div>
+    <div class="stat"><div class="v">1,68</div><div class="l">paramètre de forme de Weibull, soit un risque qui croît avec le temps</div></div>
+  </div>
+ 
+  <p>Les deux approches conduisent à des conclusions similaires. Le sexe et le score ECOG apparaissent comme les principaux facteurs associés à la survie, 
+    tandis que l'âge n'a pas d'effet clairement établi. Le modèle de Cox donne un rapport des risques instantanés (<em>hazard ratio</em>, HR) 
+    de 0,57 pour les femmes et de 1,77 par point supplémentaire du score ECOG. Le modèle bayésien aboutit à des estimations proches, avec un HR 
+    de 0,58 et de 1,73. Pour le score ECOG, l'intervalle de crédibilité à 95 % du coefficient, compris entre 0,27 et 0,85, devient après 
+    exponentiation un intervalle de 1,31 à 2,34 sur l'échelle du HR. Contrairement à l'intervalle de confiance fréquentiste, cet intervalle 
+    de crédibilité s'interprète directement comme la probabilité que le paramètre s'y trouve, conditionnellement aux données et aux lois a priori retenues.</p>
+  <p>Le centre de suivi est le seul point où les deux approches paraissent différer. Le modèle bayésien ne montre aucun effet net des centres, 
+    puisque tous les intervalles de crédibilité de leurs effets aléatoires contiennent zéro. Le modèle de Cox prédit des écarts entre centres, mais sans intervalle associé qui permette de conclure. Dans cette application, le changement de cadre d'inférence ne modifie donc pas substantiellement les résultats sur les deux facteurs principaux.</p>
+ 
+  <div class="two">
+    <!-- <figure>
+      <img src="images/survie-km-sexe.png" alt="Courbes de survie de Kaplan-Meier selon le sexe">
+      <figcaption>Survie de Kaplan-Meier selon le sexe, avec test du log-rank (p = 0,015).</figcaption>
+    </figure>-->
+
+    <figure> 
+      <img src="images/survie-verification-posterior.png" alt="Vérification prédictive a posteriori de la fonction de survie">
+      <figcaption>Vérification a posteriori : la courbe de survie du modèle bayésien suit la courbe observée.</figcaption>
+    </figure>
+  </div>
+ 
+  <h3>Outils</h3>
+  <div class="tags">
+    <span class="tag">R</span><span class="tag">survival</span><span class="tag">coxme</span><span class="tag">rstanarm</span><span class="tag">survminer</span><span class="tag">Kaplan-Meier</span><span class="tag">MCMC</span>
+  </div>
+ 
+  <a class="btn project-more" href="https://github.com/Tblue09/survie-bayesienne-cancer-poumon" target="_blank" rel="noopener noreferrer">Voir plus</a>
+</article>
+
+  <!-- ============ COMPTAGE ============ -->
+<article class="project" id="comptage" data-category="modelisation" style="margin-top:40px">
+  <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Biostatistique · R</span>
+  <h2>Facteurs du recours aux soins : régression de Poisson et binomiale négative</h2>
+  <div class="meta">
+    <span>Projet académique en groupe</span>
+    <span>R | MASS | AER | gtsummary</span>
+  </div>
+
+  <h3>Le problème</h3>
+  <p>Le nombre de visites chez le médecin au cours d'une année est une variable de comptage. Le modèle de Poisson suppose que sa variance est égale à sa moyenne, hypothèse que les données de santé vérifient rarement. Le projet présente le cadre théorique du modèle de Poisson et de ses extensions (quasi-Poisson, binomiale négative), puis les applique pour identifier les facteurs associés au recours aux soins.</p>
+
+  <h3>Données</h3>
+  <p>Registre allemand de réforme de santé, année 1984 (jeu <code>rwm1984</code> du package COUNT) : 3 874 individus de 25 à 64 ans. La variable à expliquer est le nombre de visites chez le médecin dans l'année. Les variables explicatives sont les jours d'hospitalisation, l'âge, le statut d'emploi, le sexe, la présence d'enfants et le revenu du ménage.</p>
+
+  <h3>Démarche</h3>
+  <div class="grid-pre">
+    <div class="step"><b>1. Poisson</b>Modèle linéaire généralisé à lien logarithmique, estimé par maximum de vraisemblance. Le test de surdispersion le rejette (ratio de 9,3).</div>
+    <div class="step"><b>2. Quasi-Poisson</b>Ajout d'un paramètre de dispersion : les estimations ne changent pas, mais les écarts-types sont corrigés.</div>
+    <div class="step"><b>3. Binomiale négative</b>Loi qui gère la surdispersion. Le test ne détecte plus de surdispersion (ratio de 1,43, p = 0,26). Modèle réduit retenu suivant l'AIC.</div>
+    <div class="step"><b>4. Validation</b>Résidus de Pearson, test de la déviance et test du rapport de vraisemblance contre le modèle nul.</div>
+  </div>
+
+<pre>mod_ps &lt;- <span class="f">glm</span>(docvis ~ ., family = <span class="s">"poisson"</span>, data = train_data)
+<span class="f">dispersiontest</span>(mod_ps)
+
+mod_bn1 &lt;- <span class="f">glm.nb</span>(docvis ~ hospvis + age + outwork + female + kids + hhninc,
+                  data = train_data)</pre>
+
+  <h3>Résultats</h3>
+  <div class="stats">
+    <div class="stat"><div class="v">9,3</div><div class="l">ratio de dispersion du modèle de Poisson : l'hypothèse de variance égale à la moyenne est rejetée</div></div>
+    <div class="stat"><div class="v">1,43</div><div class="l">ratio de dispersion de la binomiale négative (p = 0,26) : plus de surdispersion détectée</div></div>
+    <div class="stat"><div class="v">× 1,33</div><div class="l">visites attendues pour un jour d'hospitalisation de plus</div></div>
+    <div class="stat"><div class="v">× 1,15</div><div class="l">visites attendues pour les personnes sans emploi, par rapport à celles qui travaillent</div></div>
+  </div>
+
+<figure>
+  <img src="images/comptage-coefficients.png" alt="Rapports de taux d'incidence et intervalles de confiance à 95 % du modèle binomial négatif réduit" style="width:100%;max-width:480px;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px">
+  <figcaption>Rapports de taux d'incidence (IRR) et intervalles de confiance à 95 %, toutes choses égales par ailleurs.</figcaption>
+</figure>
+
+  <h3>Ce que montrent les résultats</h3>
+  <ul class="plain">
+    <li><strong>La surdispersion invalide le modèle de Poisson</strong> : avec un ratio de 9,3, ses écarts-types sont trop petits et ses conclusions de significativité sont optimistes.</li>
+    <li><strong>La binomiale négative s'ajuste bien aux données</strong> : le modèle réduit a un bon pouvoir explicatif (AIC) et prédit correctement la surdispersion.</li>
+    <li><strong>Les jours d'hospitalisation et le statut d'emploi sont des facteurs importants</strong> : ils influencent significativement le nombre de visites chez le médecin.</li>
+  </ul>
+
+  <h3>Outils</h3>
+  <div class="tags">
+    <span class="tag">R</span><span class="tag">MASS</span><span class="tag">AER</span><span class="tag">gtsummary</span>
+  </div>
+
+  <a class="btn project-more" href="https://github.com/Tblue09/comptage-soins" target="_blank" rel="noopener noreferrer">Voir plus</a>
+</article>
+
+  <article class="project" id="tidymodels" data-category="prediction" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Machine learning</span>
+    <h2>Pipelines de machine learning reproductibles avec tidymodels</h2>
+    <div class="meta"><span>Projet académique | Master MSID, Université de Pau</span><span>2026</span><span>R | tidymodels</span></div>
+    <h3>Le problème</h3>
+    <p>En R, un même projet de machine learning peut s'écrire de dizaines de façons : scripts ad hoc, <code>caret</code>, <code>mlr3</code>, <code>tidymodels</code>. Sans cadre clair, le prétraitement, l'entraînement et la validation finissent mélangés.</p>
+    <p>J'ai comparé ces approches, puis rédigé un guide de <strong>tidymodels</strong> qui explique comment ses packages s'articulent (<code>recipes</code>, <code>parsnip</code>, <code>workflows</code>, <code>workflowsets</code>, <code>tune</code>). Le guide se termine par un cas pratique complet.</p>
+    <h3>Cas pratique : détecter les spams</h3>
+    <p>Données : environ 4 000 e-mails décrits par 57 variables. Découpage stratifié 75 % / 25 %, puis validation croisée à 10 blocs sur l'échantillon d'apprentissage, avec l'AUC comme critère.</p>
+    <div class="grid-pre"><div class="step"><b>Brut</b>Aucune transformation</div><div class="step"><b>Normalisé</b>Centrage-réduction</div><div class="step"><b>ACP</b>10 composantes principales</div><div class="step"><b>Transformé</b>Yeo-Johnson, filtre des corrélations, termes quadratiques</div></div>
+    <p style="font-size:.92rem;color:var(--muted)">16 pipelines issus de 4 prétraitements × 4 modèles : Random Forest, XGBoost, k plus proches voisins et perceptron multicouche.</p>
+    <figure><svg id="rank" viewBox="0 0 720 330" width="100%" role="img" aria-label="Classement des 10 meilleurs pipelines par AUC"></svg><figcaption>AUC moyenne en validation croisée (10 blocs) pour les 10 meilleurs pipelines. XGBoost et Random Forest dominent.</figcaption></figure>
+    <div class="two">
+      <figure><div class="cm"><div></div><div class="h">Vrai : non-spam</div><div class="h">Vrai : spam</div><div class="r">Prédit<br>non-spam</div><div class="cell ok">587</div><div class="cell ko">21<small>spams manqués</small></div><div class="r">Prédit<br>spam</div><div class="cell ko">20<small>fausses alertes</small></div><div class="cell ok">373</div></div><figcaption>Matrice de confusion du modèle final XGBoost sur 1 001 e-mails de test.</figcaption></figure>
+      <figure><svg id="vip" viewBox="0 0 400 270" width="100%" role="img" aria-label="Importance des variables XGBoost"></svg><figcaption>Les 10 variables les plus importantes du modèle final selon le gain XGBoost.</figcaption></figure>
+    </div>
+    <h3>Ce que montre la comparaison</h3>
+    <ul class="plain"><li><strong>Les modèles à base d'arbres sont insensibles au prétraitement.</strong></li><li><strong>Les k plus proches voisins souffrent de la dimension.</strong></li><li><strong>L'ACP fait perdre de l'information utile.</strong></li></ul>
+    <div class="callout"><strong>L'intérêt de tidymodels</strong> réside dans sa capacité à réunir toutes les étapes de la modélisation dans un écosystème standardisé, cohérent et reproductible.</div>
+    <h3>Outils</h3>
+    <div class="tags"><span class="tag">R</span><span class="tag">recipes</span><span class="tag">parsnip</span><span class="tag">workflowsets</span><span class="tag">tune</span><span class="tag">xgboost</span><span class="tag">randomForest</span><span class="tag">tidymodels</span></div>
+    <a class="btn project-more" href="https://github.com/Tblue09/tidymodels-spam" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+  <article class="project" id="routes" data-category="prediction" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Séries temporelles</span>
+    <h2>Analyse temporelle et prédictive des risques routiers au Bénin</h2>
+    <div class="meta"><span>Mémoire de master | CIPMA, Université d'Abomey-Calavi</span><span>R | Python</span></div>
+    <h3>Le problème</h3>
+    <p>Le Bénin compte environ 25 décès sur les routes pour 100 000 habitants, contre 15 en moyenne mondiale (OMS, 2023). Pour cibler la prévention, il faut savoir quels contextes d'accident pèsent le plus sur la mortalité.</p>
+    <p>Les études existantes utilisent souvent des modèles linéaires généralisés classiques. Or des comptages mensuels sont autocorrélés : le nombre de décès d'un mois dépend en partie des mois précédents.</p>
+    <h3>Données</h3>
+    <p>204 mois de données du Centre national de sécurité routière (2005–2021) : décès, blessés graves et variables de contexte liées aux accidents.</p>
+    <h3>Démarche en trois étapes</h3>
+    <div class="grid-pre grid-pre-three"><div class="step"><b>1. Sélectionner</b>Importance des variables mesurée par Random Forest et XGBoost.</div><div class="step"><b>2. Quantifier</b>Modèle GLARMA binomial négatif avec composante d'autocorrélation.</div><div class="step"><b>3. Prévoir</b>Modèles SARIMA et réseau LSTM comparés par RMSE, MAE et MAPE.</div></div>
+    <h3>Résultats</h3>
+    <div class="stats"><div class="stat"><div class="v">0,20</div><div class="l">décès par accident en situation de référence</div></div><div class="stat"><div class="v">10,8 %</div><div class="l">MAPE de XGBoost sur le total test 2020–2021</div></div><div class="stat"><div class="v">204</div><div class="l">mois de données</div></div><div class="stat"><div class="v">3</div><div class="l">séries modélisées</div></div></div>
+    <figure><svg id="glarma" viewBox="0 0 720 330" width="100%" role="img" aria-label="Effet des types d'accident sur les décès"></svg><figcaption>Variation du nombre attendu de décès pour un accident supplémentaire de chaque type dans le mois.</figcaption></figure>
+    <h3>Ce que montrent les résultats</h3>
+    <ul class="plain"><li><strong>Les collisions entre usagers de gabarits très différents sont les plus meurtrières.</strong></li><li><strong>Une route en bon état n'est pas nécessairement une route sûre.</strong></li><li><strong>La dépendance temporelle est réelle</strong> : les termes GLARMA sont significatifs.</li></ul>
+    <h3>Outils</h3>
+    <div class="tags"><span class="tag">R</span><span class="tag">glarma</span><span class="tag">randomForest</span><span class="tag">xgboost</span><span class="tag">Python</span><span class="tag">SARIMA</span><span class="tag">TensorFlow</span></div>
+    <a class="btn project-more" href="https://github.com/Tblue09/risques-routiers-benin" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+  <article class="project" id="nba" data-category="multivariee" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Analyse multivariée</span>
+    <h2>Profils de performance des joueurs NBA</h2>
+    <div class="meta"><span>Projet de data mining</span><span>2024–2025</span><span>R</span></div>
+
+    <h3>Le problème</h3>
+    <p>Les statistiques de match d'un joueur NBA tiennent en une trentaine de colonnes : points, rebonds, passes, pourcentages de tir, interceptions, contres, plus-minus… Prises une par une, elles disent peu de choses. L'objectif était de les résumer pour faire ressortir des groupes de joueurs comparables, puis de voir comment ces groupes se répartissent entre les équipes.</p>
+
+    <h3>Données</h3>
+    <p>Statistiques officielles de la saison régulière 2023–2024 (site de la NBA) : 572 joueurs, 27 variables quantitatives en moyenne par match, plus le nom et l'équipe.</p>
+
+    <h3>Démarche</h3>
+    <div class="grid-pre">
+      <div class="step"><b>1. Explorer</b>Statistiques descriptives, valeurs extrêmes, matrice de corrélation.</div>
+      <div class="step"><b>2. Réduire</b>ACP normée : 5 axes retenus (critère de Kaiser), 79 % de l'inertie.</div>
+      <div class="step"><b>3. Classer</b>Classification ascendante hiérarchique sur les axes de l'ACP, caractérisation par valeurs-tests.</div>
+      <div class="step"><b>4. Affecter</b>Projection d'un nouveau joueur dans l'ACP, affectation au centre de classe le plus proche.</div>
+    </div>
+
+    <h3>Résultats</h3>
+    <div class="stats">
+      <div class="stat"><div class="v">572</div><div class="l">joueurs de la saison 2023–2024</div></div>
+      <div class="stat"><div class="v">50,6 %</div><div class="l">de l'inertie portée par le premier axe de l'ACP</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">profils retenus par la classification</div></div>
+      <div class="stat"><div class="v">245 · 217 · 110</div><div class="l">joueurs dans chaque profil</div></div>
+    </div>
+
+    <figure>
+      <img src="images/nba-acp-profils.jpg" alt="Les 572 joueurs projetés sur le premier plan de l'ACP, colorés selon leur profil" style="width:100%;max-width:820px;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px">
+      <figcaption>Les 572 joueurs sur le premier plan factoriel de l'ACP, colorés selon le profil issu de la classification hiérarchique. Le premier axe (50,6 % de l'inertie) sépare nettement les trois groupes.</figcaption>
+    </figure>
+
+    <h3>Typologie des joueurs</h3>
+    <div class="typo">
+      <div class="prof"><div class="ph"><span class="dot"></span>Profil 1 · Joueurs de rotation <span class="n">245 joueurs</span></div><p>Peu de temps de jeu (9 min par match contre 19 en moyenne) et 24 matchs joués sur la saison. Leur production est sous la moyenne sur presque toutes les statistiques : 3 points, 1,6 rebond, 0,8 passe par match, et un plus-minus négatif (−1,1).</p><p class="ex">Jeunes joueurs ou remplaçants peu utilisés, souvent en fin de banc.</p></div>
+      <div class="prof"><div class="ph"><span class="dot"></span>Profil 2 · Joueurs réguliers <span class="n">217 joueurs</span></div><p>Présents toute la saison (61 matchs) avec 22 minutes par match. Bons pourcentages au tir (48 %), à trois points (33 %) et aux lancers francs (75 %), plus de rebonds, d'interceptions et de contres que la moyenne.</p><p class="ex">Exemples : Walker Kessler, Mitchell Robinson, Dyson Daniels, Isaac Okoro.</p></div>
+      <div class="prof"><div class="ph"><span class="dot"></span>Profil 3 · Joueurs majeurs <span class="n">110 joueurs</span></div><p>32 minutes et près de 20 points par match, 4,6 passes et 6,2 rebonds, 15 doubles-doubles en moyenne sur la saison. C'est le seul groupe dont le plus-minus est positif (+0,75).</p><p class="ex">Exemples : Nikola Jokić, Domantas Sabonis, LeBron James, Victor Wembanyama, Brandon Ingram, DeMar DeRozan.</p></div>
+    </div>
+
+    <div class="callout"><strong>Avec le recul.</strong> Le premier axe reflète surtout le volume de jeu. Les trois profils traduisent donc davantage des différences de temps de jeu que de véritables styles de jeu.</div>
+
+    <h3>Outils</h3>
+    <div class="tags"><span class="tag">R</span><span class="tag">FactoMineR</span><span class="tag">factoextra</span><span class="tag">tidyverse</span><span class="tag">corrplot</span><span class="tag">R Markdown</span></div>
+    <a class="btn project-more" href="https://github.com/Tblue09/nba-profils-joueurs" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+  <!-- ============ cGAN ============ -->
+  <article class="project" id="cgan" data-category="deep-learning" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Deep learning</span>
+    <h2>Générer des images sur commande avec un GAN conditionnel</h2>
+    <div class="meta"><span>Projet de deep learning · Master MSID, Université de Pau</span><span>2026</span><span>Python · PyTorch · Google Colab (GPU)</span></div>
+
+    <h3>Le problème</h3>
+    <p>Un GAN apprend à produire des données qui ressemblent aux vraies, mais on ne choisit pas ce qu'il génère. Le GAN conditionnel ajoute une étiquette en entrée : on peut alors demander « un sac » ou « une bottine » et obtenir exactement cette catégorie.</p>
+    <p>J'ai implémenté un cGAN de bout en bout en PyTorch sur Fashion-MNIST : 70 000 images de vêtements en 28 × 28 pixels, réparties en 10 catégories.</p>
+
+    <h3>Architecture</h3>
+    <div class="grid-pre grid-pre-three">
+      <div class="step"><b>Générateur (1,5 M de paramètres)</b>Bruit gaussien de dimension 100 + embedding de la classe → couches denses de 128 à 1024 neurones (BatchNorm, LeakyReLU) → 784 pixels, sortie tanh.</div>
+      <div class="step"><b>Discriminateur (0,9 M de paramètres)</b>Image aplatie + embedding de la classe → 3 couches de 512 neurones avec dropout → un score de réalisme.</div>
+      <div class="step"><b>Entraînement</b>Perte des moindres carrés (LSGAN), plus stable que la perte logistique d'origine. Adam (lr = 0,0002, β₁ = 0,5), lots de 64, sur GPU.</div>
+    </div>
+
+    <h3>Résultats</h3>
+    <figure>
+      <img src="images/cgan-entrainement.jpg" alt="Images générées au début, au milieu et à la fin de l'entraînement" style="width:100%;border-radius:8px">
+      <figcaption>Images générées à trois moments de l'entraînement. Chaque colonne correspond à une classe demandée : les formes sortent du bruit en quelques époques.</figcaption>
+    </figure>
+
+    <div class="two">
+      <figure>
+        <img src="images/cgan-sacs-generes.png" alt="16 sacs générés à partir de bruits différents" style="width:100%;max-width:320px;border-radius:8px;display:block">
+        <figcaption>16 sacs générés avec la même étiquette et 16 bruits différents : les formes, anses et textures varient.</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin-top:22px">Ce que montrent les résultats</h3>
+        <ul class="plain">
+          <li><strong>Le conditionnement fonctionne</strong> : chaque classe demandée produit le bon type de vêtement.</li>
+          <li><strong>Pas d'effondrement de mode</strong> : pour une même classe, le générateur produit des images variées.</li>
+          <li><strong>L'équilibre est atteint</strong> : les deux pertes se stabilisent autour de 0,25.</li>
+          <li><strong>Limite visible</strong> : les textures restent bruitées avec des couches denses plutôt que convolutives.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Pour aller plus loin.</strong> Remplacer les couches denses par des convolutions (DCGAN) pour des textures plus nettes, puis mesurer la qualité avec le FID.</div>
+
+    <h3>Outils</h3>
+    <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">torchvision</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Google Colab</span></div>
+    <a class="btn project-more" href="https://github.com/Tblue09/cgan-fashion-mnist" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+  <!-- ============ Q-LEARNING ============ -->
+  <article class="project" id="q-learning" data-category="reinforcement-learning" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Apprentissage par renforcement · Python</span>
+    <h2>Q-learning, de la grille au trading</h2>
+    <div class="meta"><span>Projet de groupe</span><span>Python | NumPy | Gymnasium</span></div>
+    <h3>Le problème</h3>
+    <p>En apprentissage par renforcement, un agent apprend par essais, récompenses et sanctions. Ce projet présente le Q-learning, qui estime la valeur de chaque action dans chaque état sans connaître le fonctionnement de l'environnement, puis applique l'approche à une grille et au trading.</p>
+    <h3>Démarche</h3>
+    <div class="grid-pre grid-pre-three">
+      <div class="step"><b>1. Les bases</b>Processus de décision markovien, gain actualisé, politique, fonctions de valeur et équation de Bellman.</div>
+      <div class="step"><b>2. L'algorithme</b>Table Q initialisée à zéro, choix epsilon-greedy, mise à jour avec α et γ.</div>
+      <div class="step"><b>3. Trading</b>Trois actions : acheter, vendre ou conserver. Entraînement sur 2020–2022 puis évaluation sur 2023.</div>
+    </div>
+    <h3>Résultats</h3>
+    <div class="stats">
+      <div class="stat"><div class="v">1 000</div><div class="l">épisodes d'entraînement sur l'action Apple</div></div>
+      <div class="stat"><div class="v">48,1 %</div><div class="l">rendement achat-conservation en 2023</div></div>
+      <div class="stat"><div class="v">13,6 %</div><div class="l">rendement moyen de l'agent sur dix entraînements</div></div>
+    </div>
+    <p>Dans l'application au trading, l'état est décrit par le rendement de la veille, le rendement sur cinq jours et la position détenue. Sur dix entraînements avec des graines différentes, l'agent obtient en moyenne 13,6 % : il n'est investi qu'une partie du temps, ce qui limite les pertes mais aussi les gains.</p>
+    <div class="two">
+      <figure><img src="images/qlearning-portefeuille-test-vs-achat-conservation.png" alt="Portefeuille de l'agent et achat-conservation sur 2023" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px"><figcaption>Portefeuille de l'agent et achat-conservation sur 2023.</figcaption></figure>
+      <figure><img src="images/qlearning-prix-apple.png" alt="Évolution du cours de l'action Apple" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px"><figcaption>Cours de l'action Apple sur la période d'entraînement.</figcaption></figure>
+    </div>
+    <h3>Outils</h3>
+    <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">pandas</span><span class="tag">Gymnasium</span><span class="tag">yfinance</span><span class="tag">Matplotlib</span><span class="tag">Q-learning</span></div>
+    <a class="btn project-more" href="https://github.com/Tblue09/q-learning-trading" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+ <article class="project" id="ebola" data-category="epidemiologie" style="margin-top:40px">
+    <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Épidémiologie mathématique</span>
+    <h2>Modélisation de la dynamique de transmission du virus Ebola</h2>
+    <div class="meta">
+      <span>Projet de groupe | Master Statistique Appliquée aux Vivants, CIPMA</span>
+      <span>2024-2025</span>
+      <span>MATLAB | LaTeX</span>
+    </div>
+    <h3>Le problème</h3>
+    <p>Les épidémies d'Ebola ont une létalité pouvant atteindre 90 %. Pour guider les décisions de santé publique, il faut savoir quelles mesures réduisent le plus la transmission. Nous avons construit un modèle déterministe qui intègre trois leviers : la vaccination, la mise en quarantaine des infectieux et la mortalité liée à la maladie.</p>
+    <h3>Le modèle</h3>
+    <p>La population est répartie en sept compartiments : susceptibles (\(S\)), vaccinés (\(V\)), exposés (\(E\)), infectieux (\(I\)), en quarantaine (\(Q\)), rétablis (\(R\)) et décédés (\(D\)). Elle est dynamique, avec des naissances (\(\Lambda\)) et une mortalité naturelle (\(\mu\)), et l'immunité n'est pas définitive : vaccinés et rétablis peuvent redevenir susceptibles.</p>
+    <figure>
+      <img src="images/ebola-modele-compartimental.png" alt="Schéma du modèle compartimental S, V, E, I, Q, R, D" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px">
+      <figcaption>Modèle compartimental SEIR avec vaccination et quarantaine. \(\theta\) : vaccination, \(\omega\) : perte d'immunité vaccinale, \(\tau\) : efficacité du vaccin, \(\lambda\) : force d'infection, \(\alpha\) : incubation, \(\gamma\) et \(\eta\) : guérison, \(\rho\) : quarantaine, \(\delta\) : mortalité liée à Ebola, \(\sigma\) : perte d'immunité après guérison.</figcaption>
+    </figure>
+    <h3>Nombre de reproduction de base</h3>
+    <p>Nous avons calculé \(R_0\) par la méthode de la matrice de la prochaine génération, au point d'équilibre sans maladie :</p>
+    <div class="formula">
+      \[
+      R_0 = \frac{\beta}{\gamma + \rho + \delta + \mu}\cdot\frac{\alpha}{\alpha + \mu}\cdot\frac{(\mu + \omega) + (1 - \tau)\,\theta}{\mu + \omega + \theta}
+      \]
+    </div>
+    <p>Le premier facteur est la transmission pendant la période infectieuse, le deuxième la part des exposés qui survivent à l'incubation, le troisième la part de la population qui reste réellement susceptible à l'équilibre, compte tenu de la vaccination. Avec notre jeu de paramètres (\(\beta = 2{,}568 \times 10^{-7}\), \(\tau = 0{,}5\), \(\omega = 0{,}5\)), \(R_0\) vaut environ \(2{,}0 \times 10^{-7}\), donc très inférieur à 1 : l'équilibre sans maladie est localement asymptotiquement stable.</p>
+    <h3>Sensibilité de \(R_0\)</h3>
+    <p>Nous avons calculé l'indice de sensibilité normalisé de \(R_0\) à chaque paramètre \(p\), c'est-à-dire :</p>
+    <div class="formula">
+      \[
+      \Upsilon_p^{R_0} = \frac{\partial R_0}{\partial p}\cdot\frac{p}{R_0}
+      \]
+    </div>
+    <p>Il donne la variation relative de \(R_0\) pour une variation relative de \(p\).</p>
+    <figure>
+      <img src="images/ebola-sensibilite-r0.png" alt="Indices de sensibilité normalisés de R0 par paramètre" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px">
+      <figcaption>Indices de sensibilité normalisés de \(R_0\). En rouge, les paramètres qui augmentent \(R_0\) ; en noir, ceux qui le diminuent.</figcaption>
+    </figure>
+    <ul class="plain">
+      <li><strong>Le taux de transmission \(\beta\) domine</strong> (indice \(+1\)) : \(R_0\) lui est proportionnel. Réduire les contacts à risque est le levier le plus efficace.</li>
+      <li><strong>La mortalité \(\delta\) réduit \(R_0\)</strong> (\(-0{,}81\)), parce qu'un infectieux qui meurt vite transmet moins longtemps. Ce n'est évidemment pas un levier souhaitable.</li>
+      <li><strong>La vaccination a un effet modéré.</strong> Le taux de vaccination \(\theta\) (\(-0{,}07\)) et l'efficacité \(\tau\) (\(-0{,}09\)) diminuent \(R_0\), tandis que la perte d'immunité vaccinale \(\omega\) l'augmente (\(+0{,}07\)).</li>
+      <li><strong>Quarantaine et guérison</strong> (\(\rho\) : \(-0{,}06\), \(\gamma\) : \(-0{,}10\)) ralentissent la propagation sans suffire seules.</li>
+    </ul>
+    <h3>Limites</h3>
+    <p>Les simulations, réalisées sous MATLAB, reposent sur des conditions initiales fixées par hypothèse et des paramètres tirés de la littérature, pas sur des données observées d'une épidémie. Le modèle est déterministe et sans structure spatiale ; la sensibilité est locale, mesurée autour d'un jeu de paramètres. Une analyse globale (Sobol, Morris) et l'ajustement à des données réelles seraient les suites naturelles.</p>
+    <h3>Outils</h3>
+    <div class="tags"><span class="tag">Équations différentielles</span><span class="tag">Matrice de la prochaine génération</span><span class="tag">Analyse de sensibilité</span><span class="tag">MATLAB</span><span class="tag">LaTeX</span></div>
+    <a class="btn project-more" href="https://github.com/Tblue09/ebola-seir-vqrd" target="_blank" rel="noopener noreferrer">Voir plus</a>
+  </article>
+
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo">
+    <a href="index.html">Juste AGOSSOUVO</a>
+  </div>
+</div></footer>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
